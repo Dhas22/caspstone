@@ -1,0 +1,62 @@
+Revised System Overview
+Based on your specification, we can redesign the system to segregate functionalities by platform and user type for better focus and security:
+
+Web Platform: Primarily for orphanage staff (e.g., administrators, social workers) to handle internal operations like adoption management and donor oversight. This allows for detailed, desktop-based workflows.
+Mobile Platform: Tailored for external users (e.g., donors, potential adopters, or the public) to facilitate easy, on-the-go interactions, especially donations via online payment methods like GCash (a popular digital wallet in the Philippines and other regions).
+This approach emphasizes user roles: Staff use the web for administrative tasks, while external users rely on mobile for accessibility and simplicity. Data can still sync securely between platforms via a shared backend, ensuring integration without compromising separation.
+
+Key Features for Web Platform (Staffs)
+Adoption Management:
+Secure dashboards for managing child profiles (e.g., adding photos, medical records, and adoption preferences).
+Tools for processing applications, conducting background checks, and tracking legal statuses.
+Reporting and analytics on adoption outcomes, with compliance features for regulations (e.g., child welfare laws).
+Donor Oversight:
+View and manage donor databases, including contribution histories and impact reports.
+Set up fundraising campaigns, monitor fund usage, and generate thank-you communications.
+Administrative controls for verifying donations and integrating with external payment processors.
+
+Additional Staff Tools:
+
+User management for staff roles and permissions.
+Audit logs for transparency and security.
+Integration with government or NGO databases for streamlined processes.
+Key Features for Mobile Platform (External Users/Donors)
+Donation-Focused Interface:
+
+Simple app for browsing orphanage needs, viewing impact stories, and making quick donations.
+Direct integration with payment methods like GCash, allowing users to donate via QR codes, in-app transfers, or linked accounts (e.g., scan a code to send funds instantly).
+Options for recurring donations, one-time gifts, or event-specific contributions (e.g., tied to orphanage drives).
+Adoption Exploration (Limited Access):
+Public-facing child profiles for browsing (with privacy filters to protect sensitive info).
+Basic inquiry forms for potential adopters to express interest, which routes to staff for follow-up via the web platform.
+
+User Engagement:
+
+Push notifications for donation confirmations, event invites, or impact updates.
+Offline access to view orphanage info or saved donation intents.
+Location-based features to find nearby orphanages or donation events.
+Benefits and Considerations
+
+Benefits:
+
+Security and Efficiency: Staff handle sensitive data on secure web interfaces, while donors enjoy frictionless mobile experiences, reducing the risk of unauthorized access.
+User-Centric Design: Mobile prioritizes ease for donors (e.g., fast GCash transactions), potentially increasing contributions. Web supports complex tasks for staff.
+Scalability: The system can grow by adding more orphanages or regions, with mobile apps promoting global reach.
+
+Trade-Offs:
+
+Limited Integration: External users won't have full access to adoption tools on mobile (e.g., no application submissions), directing them to contact staff. This prevents misuse but may require clear communication.
+Device Dependency: Assumes staff have web access (e.g., computers) and donors use smartphones. Consider hybrid options if needed.
+Compliance: Ensure mobile payments comply with local regulations (e.g., anti-money laundering for GCash integrations).
+Technical Aspects
+Backend: A shared cloud-based server (e.g., using Node.js or Django) to sync data securely, with APIs for payment gateways like GCash (via partners like Maya or direct integrations).
+Web Development: Built with frameworks like React or Angular for responsive, secure interfaces.
+Mobile Development: Use React Native or Flutter for cross-platform apps, optimized for payment flows and notifications.
+Security: Implement encryption, two-factor authentication for staff, and anonymized data for public views. Test for GDPR or local privacy laws.
+Deployment: Web hosted on servers; mobile via app stores (e.g., Google Play, App Store).
+
+Summary of your current draft:
+
+Web: Staff, Adoption Management, Donor Oversight, Desktop Workflows.
+
+Mobile: Donors/Adopters, Child Search, Inquiries, GCash Donations.

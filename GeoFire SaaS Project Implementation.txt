@@ -1,0 +1,26 @@
+GeoFire SaaS: Project Implementation Plan
+Tech Stack: Laravel 11, Docker (Sail), MySQL, Laravel Reverb (WebSockets), Leaflet.js
+
+1. Infrastructure (Docker Setup)
+
+• Containers: PHP (App), MySQL (DB), Nginx (Web), and Reverb (WebSockets).
+
+• Optimization: Configured for 8GB RAM using `alpine` images and WSL2 memory limits.
+
+2. Multi-Source Incident Detection
+
+• Human Layer (Instant): A "Resident Report" web form that sends GPS coordinates and photos to the dashboard immediately via WebSockets (Reverb).
+
+• Satellite Layer (Verification): A Laravel Scheduled Task fetching data from the NASA FIRMS API every 10-15 mins to confirm actual heat signatures.
+
+3. Visual Verification System
+
+• Logic: Proximity search to find the nearest stored CCTV stream (HLS/m3u8) to the fire coordinates.
+
+• Player: Video.js integrated into Leaflet popups to show "lively" feeds for decision support.
+
+4. Response Time Optimization
+
+• Real-time Alerts: Dashboard sounds an alarm and pulses markers without page refresh.
+
+• GIS Mapping: Leaflet.js used for visual coordination and "Decision Support" for the Fire Chief.

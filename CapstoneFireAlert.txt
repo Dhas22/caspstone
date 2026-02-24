@@ -1,0 +1,54 @@
+The System Architecture (The "Software-Only" Approach)
+In your defense, you will explain that your system is the Central Hub that receives data from an API. You will simulate the "Fire" using a database trigger or a script.
+
+1. The Virtual Sensor Network (Back-End)
+Database Table (sensors): Stores id, owner_name, address, latitude, longitude, and current_temperature.
+
+The Threshold Logic: A Laravel Observer or Service Class that monitors the current_temperature column.
+
+If temp >= 50°C, it automatically triggers a FireIncident event.
+
+The Simulator: A hidden "Admin Control Panel" where you can manually click a button to "Set House A to 60°C" to show the panel how the system reacts.
+
+2. The Geospatial Dashboard (Front-End)
+Leaflet.js / Google Maps: Your main screen is a live map of your city/barangay.
+
+Real-Time Layer (Laravel Echo/Reverb): Using WebSockets, the map markers change color instantly:
+
+Green: < 40°C (Safe)
+
+Yellow: 40°C - 49°C (Warning/High Heat)
+
+Red (Blinking): 50°C+ (Emergency)
+
+3. The "Automated Response" (The System Logic)
+To justify the "Automated" part of your title:
+
+Auto-Dispatch: The moment the temperature hits 50°C, the system automatically generates a "Rescue Route" on the map from the Fire Station to the burning house.
+
+Audio Siren: The browser plays a loud alarm at the Fire Station's computer.
+
+Logs: The system automatically records the exact second the fire started and how long it took for the "Signal" to be acknowledged.
+
+?? The Docker Strategy
+Using Docker is a huge plus for your "Technical Grade." You should have three main containers:
+
+app: Your Laravel code.
+
+db: Your MySQL/PostgreSQL database holding the house and temperature data.
+
+ws: A WebSocket server (like Laravel Reverb or Soketi) to handle the "Real-Time" communication between the database and the map.
+
+?? Key Features for your Documentation (Scope)
+Live Geospatial Visualization: Real-time mapping of environmental heat levels.
+
+Automated Incident Triggering: System-detected emergencies based on data thresholds.
+
+Firefighter Dispatch Interface: Optimized routing and victim information display.
+
+Historical Incident Reporting: Analytics of past fires and response times.
+
+?? Pro-Tip for your Defense
+The panel will ask: "How does the 50°C data get into your system if there's no ESP32?"
+
+Your Answer: "Our system is designed as a Centralized Integration Platform. In a real-world city, we would connect to the city's existing IoT API. For this project, we have developed a Data Simulation Engine that feeds real-time coordinates and temperatures into our Laravel backend to demonstrate the automated response logic."
